@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Weather App</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to top right, #6dd5ed, #2193b0);
+      color: #fff;
+      text-align: center;
+      padding: 50px;
+    }
+    h1 {
+      margin-bottom: 20px;
+    }
+    input {
+      padding: 10px;
+      border-radius: 5px;
+      border: none;
+      width: 250px;
+    }
+    button {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 5px;
+      margin-left: 10px;
+      background-color: #ffffff;
+      color: #2193b0;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    .weather-info {
+      margin-top: 30px;
+      background-color: rgba(255, 255, 255, 0.2);
+      padding: 20px;
+      border-radius: 10px;
+      display: inline-block;
+    }
+  </style>
+</head>
+<body>
+  <h1>Weather App</h1>
+  <input type="text" id="locationInput" placeholder="Enter location..." />
+  <button onclick="getWeather()">Get Weather</button>
+  <div class="weather-info" id="weatherInfo" style="display:none">
+    <h2 id="city"></h2>
+    <p><strong>Temperature:</strong> <span id="temp"></span> °C</p>
+    <p><strong>Condition:</strong> <span id="condition"></span></p>
+  </div>
+
+  <script>
+    async function getWeather() {
+      const location = document.getElementById("locationInput").value;
+      if (!location) {
+        alert("Please enter a location");
+        return;
+      }
+
+      const apiKey = "8e7dd980274b45bc8d912648250608";
+      const url = `http://api.weatherapi.com/v1/current.json?key=${apiKey}&q=${location}&aqi=yes`;
+
+      try {
+        const response = await fetch(url);
+        if (!response.ok) throw new Error("Location not found");
+
+        const data = await response.json();
+
+        document.getElementById("city").innerText = data.location.name + ", " + data.location.country;
+        document.getElementById("temp").innerText = data.current.temp_c;
+        document.getElementById("condition").innerText = data.current.condition.text;
+
+        document.getElementById("weatherInfo").style.display = "block";
+      } catch (error) {
+        alert("Could not fetch weather data: " + error.message);
+      }
+    }
+  </script>
+</body>
+</html>
